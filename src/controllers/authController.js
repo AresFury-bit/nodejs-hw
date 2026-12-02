@@ -17,7 +17,7 @@ export const registerUser = async(req, res) => {
     email,
     password: hashedPassword,
   });
-  const newSession = createSession(newUser._id);
+  const newSession = await createSession(newUser._id);
   setSessionCookies(res, newSession);
   res.status(201).json(newUser);
 };
@@ -64,7 +64,7 @@ export const refreshUserSession = async(req, res) => {
   const isSessionTokenExpired = session.refreshTokenValidUntil < new Date();
 
   if (isSessionTokenExpired) {
-    session.deleteOne();
+    await session.deleteOne();
     res.clearCookie("sessionId");
     res.clearCookie("accessToken");
     res.clearCookie("refreshToken");
@@ -73,7 +73,7 @@ export const refreshUserSession = async(req, res) => {
 
   await session.deleteOne();
 
-  const newSession = createSession(session.userId);
+  const newSession = await createSession(session.userId);
   setSessionCookies(res, newSession);
 
   res.status(200).json({"message": "Session refreshed"});
