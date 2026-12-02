@@ -73,7 +73,7 @@ export const refreshUserSession = async(req, res) => {
 
   await session.deleteOne();
 
-  const newSession = createSession(session._id);
+  const newSession = createSession(session.userId);
   setSessionCookies(res, newSession);
 
   res.status(200).json({"message": "Session refreshed"});

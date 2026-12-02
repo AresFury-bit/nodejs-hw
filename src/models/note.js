@@ -20,7 +20,7 @@ import { TAGS } from "../constants/tags.js";
    },
    userId: {
      type: Schema.Types.ObjectId,
-     ref: "user",
+     ref: "User",
      required: true,
    },
  },
