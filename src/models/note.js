@@ -18,11 +18,16 @@ import { TAGS } from "../constants/tags.js";
      enum: [...TAGS],
      default: "Todo",
    },
+   userId: {
+     type: Schema.Types.ObjectId,
+     ref: "user",
+     required: true,
+   },
  },
 {
      timestamps: true,
 }
  );
-noteSchema.index({ tag: 1 });
+noteSchema.index({ userId:1, tag: 1 });
 
 export const Note = model("Note", noteSchema);
