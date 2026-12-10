@@ -89,6 +89,7 @@ export const updateUserAvatar = async (req, res) => {
   const updateOne = await User.findOneAndUpdate(
     { _id: user._id }, { avatar: result.secure_url }, { returnDocument: "after" }
   );
+  console.log(updateOne);
 
   res.status(200).json({ url: user.avatar });
 };
