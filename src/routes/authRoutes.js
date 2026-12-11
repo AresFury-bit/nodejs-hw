@@ -1,8 +1,7 @@
 import { Router } from "express";
 import { loginUserSchema, registerUserSchema } from "../validations/authValidation.js";
 import { celebrate } from "celebrate";
-import { loginUser, logoutUser, refreshUserSession, registerUser } from "../controllers/authController.js";
-import { requestResetEmail, resetPassword } from "../controllers/userController.js";
+import { loginUser, logoutUser, refreshUserSession, registerUser, requestResetEmail, resetPassword } from "../controllers/authController.js";
 import { requestResetEmailSchema, resetPasswordSchema } from "../validations/authValidation.js";
 
 const router = Router();
